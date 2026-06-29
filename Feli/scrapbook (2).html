@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>With Love — A Birthday Scrapbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #5A1E24;
+    --maroon-light: #7a2d35;
+    --maroon-dark: #3d1219;
+    --green: #355E3B;
+    --green-light: #4a7d52;
+    --green-dark: #243f29;
+    --gold: #C9A227;
+    --gold-light: #e0b93a;
+    --ivory: #F8F4EC;
+    --cream: #F4EEE5;
+    --beige: #E8DDD0;
+    --beige-dark: #d4c5b2;
+    --text-dark: #2c1a1a;
+    --text-mid: #5a3e3e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─────────── BACKGROUND TEXTURE ─────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 10% 10%, rgba(90,30,36,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 90%, rgba(53,94,59,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(201,162,39,0.03) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ─────────── PARTICLES ─────────── */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatParticle linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ─────────── HERO ─────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 40px 20px;
+    z-index: 2;
+  }
+
+  .hero-paper {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    background: var(--ivory);
+    border-radius: 2px;
+    padding: 70px 60px;
+    box-shadow: 0 20px 60px rgba(90,30,36,0.18), 0 4px 16px rgba(0,0,0,0.08);
+    text-align: center;
+    animation: heroReveal 1.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Paper texture on hero */
+  .hero-paper::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* Gold border */
+  .hero-paper::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1.5px solid var(--gold);
+    border-radius: 1px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .wax-seal {
+    position: absolute;
+    top: -28px; left: 50%; transform: translateX(-50%);
+    width: 56px; height: 56px;
+    background: radial-gradient(circle at 35% 35%, #8b2c35, var(--maroon-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(90,30,36,0.4), 0 0 0 3px var(--gold), 0 0 0 5px var(--maroon-dark);
+    font-size: 22px;
+    z-index: 10;
+    animation: sealGlow 3s ease-in-out infinite;
+  }
+  @keyframes sealGlow {
+    0%, 100% { box-shadow: 0 4px 16px rgba(90,30,36,0.4), 0 0 0 3px var(--gold), 0 0 0 5px var(--maroon-dark); }
+    50% { box-shadow: 0 4px 24px rgba(201,162,39,0.5), 0 0 0 3px var(--gold-light), 0 0 0 5px var(--maroon-dark); }
+  }
+
+  .tape-hero {
+    position: absolute;
+    width: 90px; height: 24px;
+    opacity: 0.75;
+    border-radius: 2px;
+  }
+  .tape-h1 { top: -10px; left: 20%; background: rgba(201,162,39,0.35); transform: rotate(-2deg); }
+  .tape-h2 { bottom: -10px; right: 18%; background: rgba(53,94,59,0.25); transform: rotate(1.5deg); }
+
+  .hero-eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--green);
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    animation: heroReveal 1.4s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--maroon);
+    margin-bottom: 8px;
+    animation: heroReveal 1.4s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--maroon-light);
+  }
+
+  .hero-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    color: var(--gold);
+    margin: 14px 0 20px;
+    animation: heroReveal 1.4s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px auto;
+    max-width: 280px;
+    animation: heroReveal 1.4s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .hero-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .hero-divider-gem { font-size: 1rem; }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+    animation: heroReveal 1.4s 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  /* Corner botanicals */
+  .hero-botanical {
+    position: absolute;
+    font-size: 2.2rem;
+    opacity: 0.7;
+    animation: gentleSway 5s ease-in-out infinite;
+  }
+  .herb-tl { top: 16px; left: 18px; transform: rotate(-20deg); animation-delay: 0s; }
+  .herb-tr { top: 16px; right: 18px; transform: rotate(20deg) scaleX(-1); animation-delay: 1.2s; }
+  .herb-bl { bottom: 16px; left: 18px; transform: rotate(15deg); animation-delay: 0.6s; }
+  .herb-br { bottom: 16px; right: 18px; transform: rotate(-15deg) scaleX(-1); animation-delay: 1.8s; }
+
+  @keyframes gentleSway {
+    0%, 100% { transform: rotate(-20deg) translateY(0); }
+    50% { transform: rotate(-17deg) translateY(-4px); }
+  }
+  .herb-tr { animation-name: gentleSway2; }
+  @keyframes gentleSway2 {
+    0%, 100% { transform: rotate(20deg) scaleX(-1) translateY(0); }
+    50% { transform: rotate(17deg) scaleX(-1) translateY(-4px); }
+  }
+
+  /* ─────────── SECTION BASE ─────────── */
+  .scrapbook-section {
+    position: relative;
+    padding: 80px 20px;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* ─────────── TORN PAPER EDGE ─────────── */
+  .torn-top, .torn-bottom {
+    position: absolute;
+    left: 0; right: 0;
+    height: 48px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .torn-top { top: -2px; }
+  .torn-bottom { bottom: -2px; }
+
+  .torn-top svg, .torn-bottom svg { display: block; width: 100%; height: 48px; }
+
+  /* ─────────── MEMORIES GRID ─────────── */
+  .memories-bg {
+    background: linear-gradient(160deg, #f0e8d8 0%, var(--cream) 50%, #ede4d4 100%);
+  }
+
+  .section-title-wrap {
+    text-align: center;
+    margin-bottom: 52px;
+    position: relative;
+  }
+
+  .section-stamp {
+    display: inline-block;
+    border: 2px solid var(--maroon);
+    padding: 4px 18px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.85rem;
+    color: var(--maroon);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    transform: rotate(-1deg);
+    opacity: 0.7;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--maroon);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .section-title-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: var(--green);
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    max-width: 200px;
+    margin: 16px auto 0;
+  }
+
+ 
+
+  /* ─────────── WISHES SECTION ─────────── */
+  .wishes-bg {
+    background: linear-gradient(170deg, var(--maroon-dark) 0%, #4a1820 40%, #3b1520 100%);
+    color: var(--ivory);
+  }
+
+  .wish-card {
+    background: rgba(248,244,236,0.08);
+    border: 1px solid rgba(201,162,39,0.3);
+    border-radius: 2px;
+    padding: 30px 28px;
+    position: relative;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .wish-card:hover {
+    transform: translateY(-4px);
+    background: rgba(248,244,236,0.13);
+  }
+
+  .wish-card::before {
+    content: '"';
+    position: absolute;
+    top: 10px; left: 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.25;
+    line-height: 1;
+  }
+
+  .wish-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.85;
+    font-style: italic;
+    color: var(--ivory);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wish-from {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.05rem;
+    color: var(--gold);
+  }
+
+  .wish-rose {
+    position: absolute;
+    bottom: 12px; right: 16px;
+    font-size: 1.3rem;
+    opacity: 0.5;
+  }
+
+.wishes-grid {
+  display: grid;
+  grid-template-columns;
+  gap: 24px;
+
+  justify-items: center; /* horizontal */
+  align-items: center;   /* vertical (opsional) */
+}
+
+  /* ─────────── TIMELINE ─────────── */
+  .timeline-bg {
+    background: linear-gradient(150deg, #eee6d5 0%, var(--ivory) 60%, #e8ddd0 100%);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 60px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 22px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--maroon), var(--green), var(--gold));
+    opacity: 0.5;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    animation: slideIn 0.6s ease both;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -49px; top: 8px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--ivory);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 0 0 4px rgba(201,162,39,0.15);
+  }
+
+  .timeline-paper {
+    background: white;
+    padding: 22px 26px;
+    border-radius: 2px;
+    box-shadow: 0 4px 18px rgba(90,30,36,0.1);
+    position: relative;
+    border-left: 3px solid var(--maroon);
+    transition: transform 0.25s ease;
+  }
+  .timeline-paper:hover { transform: translateX(4px); }
+
+  .timeline-paper::before {
+    content: '';
+    position: absolute;
+    left: -10px; top: 12px;
+    border: 5px solid transparent;
+    border-right-color: var(--maroon);
+    border-left: none;
+  }
+
+  .timeline-year {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--maroon);
+    margin-bottom: 4px;
+  }
+
+  .timeline-event {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+  }
+
+  .timeline-emoji {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* ─────────── MESSAGE SECTION ─────────── */
+  .message-bg {
+    background: linear-gradient(135deg, #355e3b 0%, #2a4d30 50%, #1f3a23 100%);
+    color: var(--ivory);
+  }
+
+  .letter-paper {
+    max-width: 680px;
+    margin: 0 auto;
+    background: linear-gradient(160deg, #fdfaf5, #f4eed8);
+    color: var(--text-dark);
+    padding: 56px 52px;
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 4px 12px rgba(0,0,0,0.1);
+    animation: floatLetter 6s ease-in-out infinite;
+  }
+  @keyframes floatLetter {
+    0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+    50% { transform: translateY(-10px) rotate(0.3deg); }
+  }
+
+  .letter-lines {
+    position: absolute; inset: 0;
+    border-radius: 2px;
+    background-image: repeating-linear-gradient(
+      transparent 0, transparent 27px,
+      rgba(53,94,59,0.07) 27px, rgba(53,94,59,0.07) 28px
+    );
+    pointer-events: none;
+  }
+
+  .letter-stamp {
+    position: absolute;
+    top: 16px; right: 18px;
+    width: 56px; height: 72px;
+    border: 1.5px solid var(--maroon);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    background: linear-gradient(135deg, var(--ivory), var(--cream));
+  }
+  .letter-stamp::before {
+    content: '✉';
+    font-size: 1.5rem;
+    color: var(--maroon);
+  }
+  .letter-stamp::after {
+    content: 'LOVE';
+    font-size: 0.4rem;
+    letter-spacing: 0.2em;
+    color: var(--maroon);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+  }
+
+  .letter-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+
+  .letter-salutation {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--maroon);
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--text-dark);
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+
+  .letter-signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--maroon);
+    position: relative; z-index: 1;
+  }
+
+  /* ─────────── GALLERY WALL ─────────── */
+  .gallery-bg {
+    background: linear-gradient(155deg, #f5ede0 0%, var(--cream) 100%);
+  }
+
+  .gallery-wall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+  }
+
+  .gallery-item {
+    position: relative;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+  .gallery-item:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+
+  .film-strip {
+    background: #1a1a1a;
+    padding: 10px 4px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .film-strip::before, .film-strip::after {
+    content: '';
+    display: block;
+    height: 8px;
+    background-image: repeating-linear-gradient(90deg, transparent 0, transparent 8px, #2a2a2a 8px, #2a2a2a 10px);
+    background-size: 18px 8px;
+  }
+  .film-strip-inner {
+    background: linear-gradient(135deg, #c8a96e 30%, #b8924a 100%);
+    width: 140px; height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    flex-direction: column; gap: 4px;
+    border-radius: 2px;
+    margin: 4px 0;
+  }
+  .film-strip-caption {
+    color: rgba(255,255,255,0.6);
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.75rem;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  /* ─────────── BOTANICALS FLOATING ─────────── */
+  .float-botanical {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    font-size: 1.8rem;
+    animation: botanicalDrift linear infinite;
+  }
+  @keyframes botanicalDrift {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-80px) rotate(25deg); }
+  }
+
+  /* ─────────── RIBBON BANNER ─────────── */
+  .ribbon-banner {
+    position: relative;
+    text-align: center;
+    padding: 28px 40px;
+    background: linear-gradient(135deg, var(--maroon) 0%, #7a2d35 50%, var(--maroon) 100%);
+    color: var(--gold);
+    z-index: 2;
+  }
+  .ribbon-banner::before, .ribbon-banner::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; width: 30px;
+    background: var(--maroon-dark);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .ribbon-banner::before { left: 0; }
+  .ribbon-banner::after { right: 0; transform: scaleX(-1); }
+
+  .ribbon-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    letter-spacing: 0.04em;
+  }
+  .ribbon-text span { color: var(--gold-light); }
+
+  /* ─────────── FOOTER ─────────── */
+  .footer {
+    background: var(--maroon-dark);
+    color: var(--ivory);
+    text-align: center;
+    padding: 48px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .footer-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(248,244,236,0.6);
+  }
+
+  .footer-botanicals {
+    font-size: 1.4rem;
+    margin-top: 20px;
+    opacity: 0.5;
+    letter-spacing: 0.5em;
+  }
+
+  /* ─────────── WASHI TAPE ─────────── */
+  .washi {
+    position: absolute;
+    height: 22px;
+    border-radius: 2px;
+    opacity: 0.55;
+  }
+  .washi-gold { background: repeating-linear-gradient(45deg, rgba(201,162,39,0.6) 0, rgba(201,162,39,0.6) 4px, rgba(248,244,236,0.4) 4px, rgba(248,244,236,0.4) 8px); }
+  .washi-maroon { background: repeating-linear-gradient(-45deg, rgba(90,30,36,0.5) 0, rgba(90,30,36,0.5) 4px, rgba(248,244,236,0.3) 4px, rgba(248,244,236,0.3) 8px); }
+  .washi-green { background: repeating-linear-gradient(45deg, rgba(53,94,59,0.5) 0, rgba(53,94,59,0.5) 4px, rgba(248,244,236,0.3) 4px, rgba(248,244,236,0.3) 8px); }
+
+  /* ─────────── STITCHED BORDER ─────────── */
+  .stitched {
+    border: 2px dashed rgba(201,162,39,0.35);
+    border-radius: 2px;
+  }
+
+  /* ─────────── SCROLL REVEAL ─────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─────────── SPARKLE ─────────── */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: sparkleAnim 2s ease-in-out infinite;
+    font-size: 1rem;
+  }
+  @keyframes sparkleAnim {
+    0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  }
+
+  /* ─────────── RESPONSIVE ─────────── */
+  @media (max-width: 640px) {
+    .hero-paper { padding: 56px 28px; }
+    .letter-paper { padding: 36px 24px; }
+    .timeline { padding-left: 44px; }
+    .timeline::before { left: 14px; }
+    .timeline-dot { left: -38px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<!-- ─────────── BACKGROUND MUSIC ─────────── -->
+<audio id="bg-music" src="lagu.mp3" loop preload="auto" style="display:none;" aria-hidden="true"></audio>
+
+<div id="particles"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <!-- Background botanicals -->
+  <div style="position:absolute;top:5%;left:3%;font-size:3.5rem;opacity:0.12;transform:rotate(-15deg);animation:gentleSway 7s ease-in-out infinite;">🌿</div>
+  <div style="position:absolute;top:8%;right:4%;font-size:3rem;opacity:0.12;transform:rotate(20deg);animation:gentleSway2 6s ease-in-out infinite;">🍃</div>
+  <div style="position:absolute;bottom:8%;left:5%;font-size:2.5rem;opacity:0.12;transform:rotate(10deg);animation:gentleSway 8s ease-in-out 1s infinite;">🌹</div>
+  <div style="position:absolute;bottom:10%;right:6%;font-size:2.8rem;opacity:0.12;transform:rotate(-10deg);animation:gentleSway2 7s ease-in-out 0.5s infinite;">🍂</div>
+
+  <!-- Corner sparkles -->
+  <div class="sparkle" style="top:15%;left:12%;animation-delay:0s;">✨</div>
+  <div class="sparkle" style="top:20%;right:15%;animation-delay:0.8s;">✦</div>
+  <div class="sparkle" style="bottom:18%;left:18%;animation-delay:1.5s;">✨</div>
+  <div class="sparkle" style="bottom:22%;right:12%;animation-delay:0.4s;">✦</div>
+
+  <div class="hero-paper">
+    <div class="wax-seal">🌹</div>
+    <div class="tape-hero tape-h1"></div>
+    <div class="tape-hero tape-h2"></div>
+
+    <span class="hero-botanical herb-tl" style="font-size:1.8rem;">🌿</span>
+    <span class="hero-botanical herb-tr" style="font-size:1.8rem;">🌿</span>
+    <span class="hero-botanical herb-bl" style="font-size:1.5rem;">🍂</span>
+    <span class="hero-botanical herb-br" style="font-size:1.5rem;">🍃</span>
+
+    <p class="hero-eyebrow">✦ &nbsp; Senin, 29 Juni 2026 &nbsp; ✦</p>
+    <h1 class="hero-title">Selamat Ulang<br><em>Tahun ke-20</em></h1>
+    <p class="hero-script">☆ Felia Sukma Dewi ☆</p>
+
+    <div class="hero-divider">
+      <span class="hero-divider-line"></span>
+      <span class="hero-divider-gem">🌸</span>
+      <span class="hero-divider-line"></span>
+    </div>
+
+    <p class="hero-sub">dari orang yang sangaaaaat menyayangi felia</p>
+  </div>
+</section>
+
+<!-- ═══════════ RIBBON BANNER ═══════════ -->
+<div class="ribbon-banner">
+  <p class="ribbon-text">☆ &nbsp; <span>Hari</span> &nbsp;·&nbsp; <span>spesialnya</span> &nbsp;·&nbsp; <span>felia</span> &nbsp; ☆</p>
+</div>
+
+<!-- ═══════════ BIRTHDAY WISHES ═══════════ -->
+<section class="scrapbook-section wishes-bg">
+  <!-- Floating botanicals over dark bg -->
+  <div style="position:absolute;top:10%;left:2%;font-size:2.5rem;opacity:0.15;transform:rotate(-20deg);">🌿</div>
+  <div style="position:absolute;bottom:10%;right:3%;font-size:2rem;opacity:0.15;transform:rotate(15deg);">🍃</div>
+  <div style="position:absolute;top:40%;right:2%;font-size:1.8rem;opacity:0.1;">🌹</div>
+
+  <div class="section-inner">
+    <div class="section-title-wrap reveal">
+      <div class="section-stamp" style="border-color:var(--gold);color:var(--gold);">harapan buat feli</div>
+      <h2 class="section-title" style="color:var(--ivory);">Kasih kata-katannya kaaak</h2>
+      <p class="section-title-script" style="color:var(--gold);">cie kepala 2</p>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="wishes-grid reveal">
+      <div class="wish-card">
+        <p class="wish-text">Semoga panjang umur, ga cuma diberkahi kesehatan aja tapi juga diberkahi kesenangan (gwah salah satunya azeeeek). Segala yang diinginkan terkabul. Semoga bisa sama aku terus (jangan lupa gada kuncinya buat keluar).</p>
+        <p class="wish-from">— izul ✨</p>
+        <span class="wish-rose">✨</span>
+      </div>
+
+</section>
+
+<!-- ═══════════ TIMELINE OF MEMORIES ═══════════ -->
+<section class="scrapbook-section timeline-bg">
+  <!-- Washi decorations -->
+  <div class="washi washi-green" style="position:absolute;width:160px;top:24px;right:10%;transform:rotate(-1.5deg);"></div>
+  <div class="washi washi-gold" style="position:absolute;width:100px;bottom:30px;left:8%;transform:rotate(2deg);"></div>
+
+  <div class="section-inner">
+    <div class="section-title-wrap reveal">
+      <div class="section-stamp">Perjalanan???</div>
+      <h2 class="section-title">Mulai dari aku suka<br>sampai jadii pacarku ✮</h2>
+      <p class="section-title-script">hehew</p>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div style="max-width:640px;margin:0 auto;" class="reveal">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">📌</div>
+          <div class="timeline-paper">
+            <span class="timeline-emoji">❓</span>
+            <p class="timeline-year">Awalnya???</p>
+            <p class="timeline-event">ngerasa ada yang janggal tiap ngomong sm felia, kyk ada yang beda gitu... jadi mulai merhatiin feli terus dari situ</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">🫢</div>
+          <div class="timeline-paper" style="border-left-color:var(--green);">
+            <span class="timeline-emoji">😫</span>
+            <p class="timeline-year">Ternyata...</p>
+            <p class="timeline-event">eh kakaknya ternyata cakep, lucu, banyak yang sesuai sm my tipe guwah tuch. Jadilaaaaah aku mulai suka sm felia</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">😋</div>
+          <div class="timeline-paper" style="border-left-color:var(--gold);">
+            <span class="timeline-emoji">✨</span>
+            <p class="timeline-year">NICE TIMING</p>
+            <p class="timeline-event">paaaas banget ternyata aku sm feli dapet satu job di archproject dekor (trims yang sudah merekomendasikan gwah), jadi bisa deket dan interaksi sm feli terus, mana sering bgt keluar berdua buat beli lagi hehehe.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">🤭</div>
+          <div class="timeline-paper">
+            <span class="timeline-emoji">💫</span>
+            <p class="timeline-year">Jelas?</p>
+            <p class="timeline-event">Meskipun awalnya banyak lika-liku karena akunya mungkin terlalu terburu-buru dan diawal gajelas ya maksudku ke felinya gimana... tapi akhirnya malam itu aku bisa ngomong langsung ke felia niatku ke feli gimana hehehe :></p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">🌹</div>
+          <div class="timeline-paper">
+            <span class="timeline-emoji">😮</span>
+            <p class="timeline-year">JADIANN???</p>
+            <p class="timeline-event">DARI SEKIAN SERING DAN BANYAK NUGAS, BANYAK YANG UDAH NGIRA KITA JADI, FINALLYYYYY BISA NGOMONG LANGSUNG KE FELIAAAAAAA UNTUK JD PACARKU (16 Juni 2026) *maaf capslock hehe</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="timeline-dot" style="background:var(--gold);border-color:var(--maroon);">🎂</div>
+          <div class="timeline-paper" style="border-left-color:var(--maroon);background:linear-gradient(135deg,#fff8f8,#fff0f0);">
+            <span class="timeline-emoji">🎉</span>
+            <p class="timeline-year">Today — Ulang Tahun Felia</p>
+            <p class="timeline-event">Semoga terus berlanjut, makin seneng selanjutnya. Ini buat felia tersayang, yang hari ini dirayakan *azek</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GALLERY WALL ═══════════ -->
+<section class="scrapbook-section gallery-bg">
+  <div class="section-inner">
+    <div class="section-title-wrap reveal">
+      <div class="section-stamp">Galeri Bersama</div>
+      <h2 class="section-title">Kemana aja kita?</h2>
+      <p class="section-title-script">hari-hari dibungkus kesenangan bersama felia</p>
+      <div class="gold-rule"></div>
+    </div>
+
+<div class="gallery-wall reveal">
+  <!-- Spotify Card -->
+  <a href="https://open.spotify.com/track/3Wbl4yaEnuF4N612kPd6hq?si=f8b92bafbf0b4c73"
+     target="_blank"
+     class="spotify-card">
+
+    <div class="gallery-item stitched"
+         style="transform:rotate(-4deg);padding:8px;background:white;box-shadow:0 8px 28px rgba(90,30,36,0.13);">
+
+     <div class="film-strip" style="width:160px;">
+
+        <div class="film-strip-inner photo-frame"
+             style="width:152px;height:120px;">
+
+          <img src="holdmetight.png" style="width:152px;height:120px;">
+
+        </div>
+
+        <p class="film-strip-caption">
+          🎶
+        </p>
+      </div>
+
+    </div>
+  </a>
+</div>
+
+    <div class="gallery-wall reveal">
+
+<div class="gallery-item" style="transform:rotate(2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="croche.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      First move yang jelas banget?
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="perpus.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      Perpus date bgt nih
+    </p>
+
+  </div>
+</div>
+
+
+     <div class="gallery-item" style="transform:rotate(3deg);">
+  <div style="background:#1a1a1a;padding:10px 4px;border-radius:4px;width:150px;">
+    <div style="height:8px;background-image:repeating-linear-gradient(90deg,transparent 0,transparent 8px,#2a2a2a 8px,#2a2a2a 10px);background-size:18px 8px;"></div>
+
+    <div style="height:110px;border-radius:2px;margin:4px 0;overflow:hidden;">
+      <img src="bunga.jpeg"
+           style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+
+    <div style="height:8px;background-image:repeating-linear-gradient(90deg,transparent 0,transparent 8px,#2a2a2a 8px,#2a2a2a 10px);background-size:18px 8px;"></div>
+
+    <p class="film-strip-caption" style="margin-top:6px;">ngepang rambut feli ni<br>*masih remed</p>
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-3.5deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="moyomo.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      MOYOMOO<br>first time couplean baju ga sengaja??
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="naya eek.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      anjay ngajarin naya revit
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="tunjungan.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      kiw fudgybro
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(0deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="darhus.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      jus darhus dan 1000x infinits itu
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="dcc.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      ciskek sembari nugas dcc 🤤
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-3.5deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="mcd.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      Mekidi ke gatau brp kali di minggu itu
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="kfc.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      first time ganti warna rambut item?
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(0deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="mekidi lagi.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      Mekidi lagiii
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="seisib.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      sei sblm esib tedx
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="infinits.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      INFINITS FAV <3
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="masakin.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      masakin pas gila r3
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="infinits2.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      INFINITS LAGIII
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="deles.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      kentang deles 🤤
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="amourisol.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      beef truffle flop
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="katete.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      katete oye
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="famima.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      famima gajadi croche<br>ruah full terus oi
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="esib.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      AZEEEEEEK esib apeh
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="kafe.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      Detik-detik sebeluM????
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="YEY.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      AZEEEEEEEEEEK KIWKIWKIW
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="jadi.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      HEHEHEHE AKHIRNYA JADI
+    </p>
+
+  </div>
+</div>
+,
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="100infinits.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      10000000x infinits
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="bruns1.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      OMG AKHIRNYA BRUNSJJ??
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="bruns2.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      KIW BRUNSSJJ
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="bruns3.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      eh ada kakak cantik
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="ruaaah.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      eh ruahnya PW bangetttt
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+  <div style="background:white;padding:12px 12px 52px;box-shadow:0 8px 32px rgba(90,30,36,0.14);border-radius:2px;width:180px;">
+
+    <div style="height:160px;overflow:hidden;border-radius:2px;">
+      <img src="ruah2.jpeg"
+           style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <p class="polaroid-caption" style="margin-top:12px;">
+      wow mana transisi mekapnya kak
+    </p>
+
+  </div>
+</div>
+
+<div class="gallery-item" style="transform:rotate(-2deg);">
+      <div style="background:linear-gradient(135deg,#e8eaf6,#c5cae9);height:145px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-radius:1px;">
+            <span style="font-size:2.8rem;">⭐</span>
+            <span style="font-family:'Dancing Script',cursive;font-size:0.8rem;color:#355e3b;">Berlanjut..</span>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════ LOVE LETTER ═══════════ -->
+<section class="scrapbook-section message-bg">
+  <!-- Floating botanicals -->
+  <div style="position:absolute;top:5%;left:3%;font-size:2.5rem;opacity:0.2;animation:gentleSway 8s ease-in-out infinite;">🍃</div>
+  <div style="position:absolute;bottom:8%;right:4%;font-size:2rem;opacity:0.2;animation:gentleSway2 7s ease-in-out 1s infinite;">🌿</div>
+  <div style="position:absolute;top:30%;right:5%;font-size:1.6rem;opacity:0.15;">🦋</div>
+  <div style="position:absolute;bottom:30%;left:4%;font-size:1.6rem;opacity:0.15;">🌸</div>
+
+  <div class="section-inner">
+    <div class="section-title-wrap reveal">
+      <div class="section-stamp" style="border-color:rgba(201,162,39,0.6);color:var(--gold);">SURaaT</div>
+      <h2 class="section-title" style="color:var(--ivory);">SURAT CINTAAH</h2>
+      <p class="section-title-script" style="color:rgba(248,244,236,0.7);">dari hati enih azek</p>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="letter-paper reveal">
+      <div class="letter-lines"></div>
+      <div class="letter-stamp"></div>
+
+      <p class="letter-date">29 Juni 2026 ✮</p>
+      <p class="letter-salutation">Untuk Felia,</p>
+      <div class="letter-body">
+        <p>Hari ini, di hari ulang tahunmu ini aku mau kamu tahu kalau kamu sangat amat spesial buat aku. Bukan cuma di hari ulang tahunmu aja, tapi di setiap harii feli selalu jadi orang yang spesial buatku.</p>
+        <br>
+        <p>Banyaaaak banget terimakasih buat felia yang udah selalu nemenin aku dan juga mau aku temenin terus. Mau aku peduliin dan peduliin aku terus. Mau keluar kemanapun itu sama aku.</p>
+        <br>
+        <p>inget kalau mau keluar karena bosan, gaada kuncinya ya (omongan kebrp kali ini wkwkwk)</p>
+        <br>
+        <p>Happy birthday, sayang. Semoga tahun ini bisa membawa apa yang kamu pantas dapatkan.</p>
+      </div>
+      <p class="letter-signature">Izzul, with love 🌹</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="ribbon-banner" style="background:linear-gradient(135deg,var(--green-dark),var(--green),var(--green-dark));">
+  <p class="ribbon-text">✮ &nbsp; <span>dibuat dengan</span> &nbsp;·&nbsp; <span>sepenuh hati</span> &nbsp;·&nbsp; <span>hanya untuk feliaa</span> &nbsp; ✮</p>
+</div>
+
+<footer class="footer">
+  <p class="footer-script">Happy Birthday 🎂</p>
+  <p class="footer-sub">Semoga semua harapanmu dapat terkabul felia!</p>
+  <div class="footer-botanicals">✮ &nbsp; ✮ &nbsp; ✮ &nbsp; ✮ &nbsp; ✮</div>
+</footer>
+
+<script>
+// ─── Particles ───
+(function() {
+  const container = document.getElementById('particles');
+  const colors = ['#C9A227', '#5A1E24', '#355E3B', '#e8d5a3', '#f4c2c2'];
+  const emojis = ['✦', '✨', '·', '•', '⋆'];
+
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 2;
+    const isEmoji = Math.random() > 0.5;
+
+    if (isEmoji) {
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        font-size: ${Math.random() * 10 + 8}px;
+        color: ${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration: ${Math.random() * 18 + 14}s;
+        animation-delay: ${Math.random() * 12}s;
+        border-radius: 0;
+        background: transparent;
+      `;
+    } else {
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration: ${Math.random() * 18 + 14}s;
+        animation-delay: ${Math.random() * 12}s;
+        opacity: 0.4;
+      `;
+    }
+    container.appendChild(p);
+  }
+})();
+
+// ─── Scroll Reveal ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Stagger children
+      const children = entry.target.children;
+      Array.from(children).forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.08}s`;
+      });
+    }
+  });
+}, { threshold: 0.12 });
+
+reveals.forEach(el => observer.observe(el));
+
+// ─── Floating botanicals on gallery ───
+(function() {
+  const gallery = document.querySelector('.gallery-bg');
+  if (!gallery) return;
+  const items = ['🌸', '🍂', '✮', '✰', '✨', '🌹'];
+  setInterval(() => {
+    const b = document.createElement('div');
+    b.className = 'float-botanical';
+    b.textContent = items[Math.floor(Math.random() * items.length)];
+    b.style.left = `${Math.random() * 90 + 5}%`;
+    b.style.bottom = '0';
+    b.style.animationDuration = `${Math.random() * 6 + 5}s`;
+    b.style.animationDelay = '0s';
+    gallery.appendChild(b);
+    setTimeout(() => b.remove(), 11000);
+  }, 2500);
+})();
+
+// ─── Background Music Autoplay ───
+(function () {
+  const audio = document.getElementById('bg-music');
+  if (!audio) return;
+
+  audio.volume = 1;
+
+  function tryPlay() {
+    const promise = audio.play();
+    if (promise !== undefined) {
+      promise.catch(function () {
+        // Autoplay diblokir browser: tunggu interaksi pertama user lalu mulai
+        const startOnInteraction = function () {
+          audio.play().catch(function () {});
+          document.removeEventListener('click', startOnInteraction);
+          document.removeEventListener('touchstart', startOnInteraction);
+          document.removeEventListener('keydown', startOnInteraction);
+          document.removeEventListener('scroll', startOnInteraction);
+          document.removeEventListener('mousemove', startOnInteraction);
+          document.removeEventListener('pointerdown', startOnInteraction);
+        };
+        document.addEventListener('click',      startOnInteraction, { once: true, passive: true });
+        document.addEventListener('touchstart', startOnInteraction, { once: true, passive: true });
+        document.addEventListener('keydown',    startOnInteraction, { once: true, passive: true });
+        document.addEventListener('scroll',     startOnInteraction, { once: true, passive: true });
+        document.addEventListener('mousemove',  startOnInteraction, { once: true, passive: true });
+        document.addEventListener('pointerdown',startOnInteraction, { once: true, passive: true });
+      });
+    }
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    tryPlay();
+  } else {
+    document.addEventListener('DOMContentLoaded', tryPlay);
+  }
+})();
+(function() {
+  const paper = document.querySelector('.hero-paper');
+  if (!paper) return;
+  document.addEventListener('mousemove', (e) => {
+    const { clientX: x, clientY: y } = e;
+    const { innerWidth: w, innerHeight: h } = window;
+    const dx = (x / w - 0.5) * 8;
+    const dy = (y / h - 0.5) * 5;
+    paper.style.transform = `perspective(1000px) rotateY(${dx}deg) rotateX(${-dy}deg)`;
+  });
+  document.addEventListener('mouseleave', () => {
+    paper.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+  });
+})();
+</script>
+</body>
+</html>
